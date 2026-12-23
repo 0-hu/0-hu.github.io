@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>권영후 | 이력서</title>
+<meta name="description" content="임베디드 리눅스, Wi-Fi 펌웨어, 보안 모듈을 개발한 소프트웨어 엔지니어 권영후의 이력서">
+<meta property="og:title" content="권영후 | 이력서">
+<meta property="og:description" content="임베디드 리눅스, Wi-Fi 펌웨어, 보안 모듈을 개발한 소프트웨어 엔지니어 권영후의 이력서">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://0-hu.github.io/resume/">
+<link rel="canonical" href="https://0-hu.github.io/resume/">
+<link rel="alternate" hreflang="ko" href="https://0-hu.github.io/resume/">
+<link rel="alternate" hreflang="en" href="https://0-hu.github.io/resume-en/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/resume.css">
+</head>
+<body>
+<nav class="bar"><a href="/">← 홈</a><a href="/resume-en/" lang="en">English Resume</a><button type="button" onclick="print()">인쇄 / PDF 저장</button></nav>
+<main class="paper">
+  <header>
+    <h1>권영후 · <span lang="en">YoungHu Kwon</span></h1>
+    <p class="title">Software Engineer</p>
+    <ul class="contact">
+      <li><span>홈페이지</span><a href="https://0-hu.github.io/">0-hu.github.io</a></li>
+      <li><span>이메일</span><a href="mailto:yhkwon.net@gmail.com">yhkwon.net@gmail.com</a></li>
+      <li><span>GitHub</span><a href="https://github.com/0-hu">github.com/0-hu</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/younghu-kwon/">younghu-kwon</a></li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>소개</h2>
+    <ul class="dots">
+      <li>Wi-Fi AP와 양자암호(QKD) 장비의 임베디드 리눅스 소프트웨어를 4년 6개월 개발했습니다.</li>
+      <li>벤더 드라이버 SDK, U-Boot 소스, 커널 로그처럼 문서가 없는 구간을 직접 분석해 문제를 풀었습니다.</li>
+      <li>암호키 관리 체계를 설계부터 구현까지 맡아 ETRI 보안기능확인시험을 통과했습니다.</li>
+      <li>반복 작업은 Python으로 자동화했고, 두 회사에서 사내 개발 서버를 구축해 운영했습니다.</li>
+      <li>요즘은 코딩 에이전트로 프로토타입을 만들고 AI 실습 워크숍을 엽니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>경력</h2>
+
+    <article>
+      <div class="row"><h3>코위버</h3><span class="when">2024.03 – 2024.12</span></div>
+      <p>Software Engineer · 학사 병행. 팀 5명 중 아래 업무를 단독으로 맡았습니다.</p>
+      <h4>QKD 장비 보안기능확인시험 대응</h4>
+      <ul class="dots">
+        <li>요구사항 한 줄에서 출발해 DEK/KEK 키 계층을 설계·구현. KEK는 부팅할 때 PBKDF2로 다시 유도해 메모리에서 쓰고 파기하며, DEK는 ARIA-CBC로 암호화해 저장</li>
+        <li>OpenSSL 1.1.1n → 3.3.0, OpenSSH 8.0 → 9.7 등 라이브러리 10여 종을 aarch64로 크로스 빌드하고 검증필 암호모듈과 연동</li>
+        <li>하드코딩된 레거시 로깅을 rsyslog 표준 API로 옮기고 감사기록 요구사항 대응</li>
+        <li>구현명세서, 운용설명서, 자체시험결과서, CVE 목록 작성</li>
+        <li><strong>성과:</strong> ETRI 보안기능확인시험 통과</li>
+      </ul>
+    </article>
+
+    <article>
+      <div class="row"><h3>코위버</h3><span class="when">2019.10 – 2022.02</span></div>
+      <p>Software Engineer · 산업기능요원</p>
+      <h4>양자암호 QKD 장비 UTRANS-0810 (5명)</h4>
+      <ul class="dots">
+        <li>신규 보드 LS1046 브링업: 부트로더·TF-A 빌드, 커널 패닉 해결, I2C 검증, FPGA 인터페이스 이전</li>
+        <li>CLI 자동 생성 도구 qCmdGenerator를 Python으로 만들어 CLI 100개 이상 생성, 다른 프로젝트에도 도입</li>
+        <li>OpenSSL TLS 통신, ARIA-256·PBKDF2 암호화 래퍼, 로그인 보안 기능 구현</li>
+        <li><strong>성과:</strong> ETRI 보안 검증 통과, 2021년 양자암호통신 시범망 납품</li>
+      </ul>
+      <h4>한전 Wi-Fi 6 유니트 UTRANS-0420A (3명)</h4>
+      <ul class="dots">
+        <li>QCA6391용 ath11k 드라이버를 포팅하고 hostapd로 802.11ax와 WPA3 구현</li>
+        <li>WPA3 인증 실패의 원인이 엔트로피 풀 부족임을 밝혀내고, 벤더 SDK에서 꺼져 있던 구간을 보완해 802.11ax 오류 해결</li>
+        <li><strong>성과:</strong> KC 인증 획득, 한전 시범 운영 납품 (사내 첫 Wi-Fi 6 현장 배치 제품)</li>
+      </ul>
+      <h4>그 밖의 단독 수행</h4>
+      <ul class="dots">
+        <li>AP 컨트롤러: openCAPWAP 포팅, CoovaChilli로 Captive Portal 구현</li>
+        <li>LoRa NIU: ChirpStack과 lorawan-server 포팅, 고부하 성능 비교 시험</li>
+        <li>개발 인프라: VMware ESXi 구축, SVN → Git 이전, GitLab·Confluence·Jira 연동</li>
+      </ul>
+    </article>
+
+    <article>
+      <div class="row"><h3>위더스 플래닛</h3><span class="when">2018.07 – 2019.09</span></div>
+      <p>Software Engineer · OpenWrt AP 펌웨어 및 애플리케이션</p>
+      <h4>자체 AP 개발 (Cortina G3)</h4>
+      <ul class="dots">
+        <li>BSP 담당자 퇴사로 비어 있던 브링업과 펌웨어 업그레이드를 넘겨받아, 문서 없는 벤더 도구와 A/B 파티션 부트 플래그 구조를 분석</li>
+        <li>웹·TFTP 업그레이드와 복구 기능을 구현하고, 두 번 연속 실패하면 부팅이 안 되는 치명 버그를 찾아 수정</li>
+        <li><strong>성과:</strong> 최종 빌드 반영, 고객 POC 장비 적용</li>
+      </ul>
+      <h4>캐리어 Wi-Fi cAP / cAPC 연동</h4>
+      <ul class="dots">
+        <li>AP 위에서 도는 Django REST 서버를 개발해 컨트롤러 명령을 UCI 설정으로 변환, Wi-Fi 기능 12종 구현</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>활동</h2>
+    <article>
+      <div class="row"><h3>GDG on Campus 국민대학교</h3><span class="when">2024.07 – 2025.07</span></div>
+      <p>Lead Organizer</p>
+      <ul class="dots">
+        <li>20개 대학 약 160명이 참여한 연합 해커톤 <a href="https://yozm.wishket.com/magazine/detail/2974/">'백야'</a> 대외협력 총괄, 기업 후원 14건 유치</li>
+        <li>Build with AI: Pre-Solution challenge 기획 총괄 (Gemini API, Google AI Studio, Firebase Studio 실습, 약 60명)</li>
+      </ul>
+    </article>
+    <article>
+      <div class="row"><h3>Build with AI with 창공</h3><span class="when">2026.05</span></div>
+      <ul class="dots"><li>비개발자를 포함한 약 20명에게 AI 프로토타이핑 핸즈온 진행</li></ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>기술</h2>
+    <dl class="skills">
+      <dt>언어</dt><dd><span>C</span><span>Python</span><span>Shell Script</span></dd>
+      <dt>임베디드</dt><dd><span>Embedded Linux</span><span>Yocto</span><span>OpenWrt</span><span>Cross Compile</span><span>Kernel Driver Debugging</span></dd>
+      <dt>네트워크</dt><dd><span>802.11</span><span>hostapd</span><span>UCI</span><span>iptables</span></dd>
+      <dt>웹</dt><dd><span>Django</span><span>REST API</span></dd>
+      <dt>AI</dt><dd><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Gemini</span></dd>
+      <dt>협업</dt><dd><span>Git</span><span>GitLab</span><span>Jira</span><span>Confluence</span></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>학력</h2>
+    <ul class="dots">
+      <li class="row"><span><strong>국민대학교</strong> 기업경영전공 학사 (야간)</span><span class="when">2024.03 – 2026.08</span></li>
+      <li class="row"><span><strong>학점은행제</strong> 정보통신공학 학사</span><span class="when">2020.03 – 2021.02</span></li>
+      <li class="row"><span><strong>청강문화산업대학교</strong> 모바일통신전공 전문학사 · 수석 졸업</span><span class="when">2017.03 – 2019.02</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>수상</h2>
+    <ul class="dots">
+      <li class="row"><span>국민대학교 AI 디지털 콘텐츠 경진대회 우수상</span><span class="when">2026.02</span></li>
+      <li class="row"><span>국민대학교 창업경진대회 최우수상 (총장상)</span><span class="when">2026.01</span></li>
+      <li class="row"><span>서울 동북권 대학 연합 창업캠프 대상</span><span class="when">2026.01</span></li>
+      <li class="row"><span>우수논문상: GeulLM</span><span class="when">2025.06</span></li>
+      <li class="row"><span>스마일게이트 스토브크루 1기 베스트리더</span><span class="when">2025.05</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>어학</h2>
+    <ul class="dots"><li class="row"><span>영어 OPIc IM2</span><span class="when">2026.03</span></li></ul>
+  </section>
+</main>
+</body>
+</html>

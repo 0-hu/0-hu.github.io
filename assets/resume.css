@@ -1,0 +1,52 @@
+/* 이력서(종이) 스타일. 화면에서는 카드, 인쇄하면 A4로 나옵니다. */
+:root { --ink: #1b1f24; --soft: #474f58; --faint: #6b747e; --accent: #1a62c6; --line: #e1e5ea; --chip: #f1f4f7; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #eaedf0; color: var(--ink); word-break: keep-all; overflow-wrap: break-word;
+  font: 400 15px/1.6 "Pretendard Variable", -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul { list-style: none; }
+
+.bar { max-width: 800px; margin: 1.5rem auto 1rem; display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: .9rem; }
+.bar a, .bar button { color: var(--soft); background: none; border: 0; font: inherit; cursor: pointer; }
+.bar a:hover, .bar button:hover { color: var(--accent); }
+.paper { max-width: 800px; margin: 0 auto 2.5rem; padding: 2.9rem 3rem; background: #fff; border-radius: 4px; box-shadow: 0 2px 14px rgb(20 30 45 / .09); }
+
+h1 { font-size: 1.8rem; line-height: 1.2; letter-spacing: -.01em; }
+.title { color: var(--accent); font-weight: 600; margin-top: .15rem; }
+.contact { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin-top: .75rem; padding-top: .7rem; border-top: 1px solid var(--line); font-size: .86rem; }
+.contact span { color: var(--faint); margin-right: .3rem; }
+
+section { margin-top: 1.3rem; }
+h2 { display: flex; align-items: center; gap: .75rem; margin-bottom: .55rem; color: var(--accent); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+h2::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+article { margin-bottom: 1.1rem; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+h3 { font-size: 1.05rem; }
+h4 { margin-top: .5rem; color: var(--accent); font-size: .92rem; font-weight: 600; }
+time, .when { color: var(--faint); font-size: .84rem; white-space: nowrap; }
+article p, .dots li { color: var(--soft); }
+.dots li { position: relative; padding-left: 1rem; margin: .2rem 0; }
+.dots li::before { content: ""; position: absolute; left: 0; top: .65em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: .5; }
+.dots strong { color: var(--ink); font-weight: 600; }
+.skills { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.1rem; }
+.skills dt { color: var(--faint); font-size: .86rem; padding-top: .1rem; }
+.skills dd span { display: inline-block; margin: 0 .3rem .3rem 0; padding: .08rem .55rem; background: var(--chip); border-radius: 4px; font-size: .86rem; }
+
+@media (max-width: 700px) {
+  .bar { margin: 1rem; }
+  .paper { margin: 0 .75rem 1.5rem; padding: 1.7rem 1.25rem; }
+  .skills { grid-template-columns: 1fr; gap: .1rem; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 14mm; }
+  body { background: #fff; font-size: 12.5px; }
+  .bar { display: none; }
+  .paper { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  h2, h3, h4, .row { break-after: avoid; }
+  li { break-inside: avoid; }
+  .skills dd span { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

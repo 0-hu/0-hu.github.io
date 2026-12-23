@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YoungHu Kwon (0hu)</title>
+<meta name="description" content="YoungHu Kwon, software engineer. Embedded Linux, Wi-Fi firmware, security modules, and building with AI.">
+<meta property="og:title" content="YoungHu Kwon (0hu)">
+<meta property="og:description" content="Embedded Linux, Wi-Fi firmware, security modules, and building with AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0-hu.github.io/">
+<link rel="canonical" href="https://0-hu.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+  // 화면이 그려지기 전에 테마를 정해 깜빡임을 막습니다 (저장값 → 시스템 설정)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/terminal.css">
+</head>
+<body>
+<button class="theme" id="theme" type="button" aria-label="Toggle color theme">☀</button>
+<main>
+  <ul class="boot" aria-hidden="true">
+    <li>[ <b>OK</b> ] Booted firmware partition A</li>
+    <li>[ <b>OK</b> ] Loaded kernel module ath11k</li>
+    <li>[ <b>OK</b> ] Started hostapd (802.11ax, WPA3)</li>
+    <li>[ <b>OK</b> ] Reached target Build with AI</li>
+  </ul>
+
+  <!-- 소개 -->
+  <section>
+    <p class="cmd"><span class="ps"><i>0hu</i>@<b>github</b>:<i>~</i>$</span> cat about.md</p>
+    <div class="out">
+      <h1 class="sr">YoungHu Kwon</h1>
+<pre class="banner" aria-hidden="true">
+  ___  _
+ / _ \| |__  _   _
+| | | | '_ \| | | |
+| |_| | | | | |_| |
+ \___/|_| |_|\__,_|</pre>
+      <dl class="info">
+        <dt>name</dt><dd>YoungHu Kwon · 권영후</dd>
+        <dt>role</dt><dd>Software Engineer · Embedded Linux / Wi-Fi / Security</dd>
+        <dt>location</dt><dd>South Korea</dd>
+        <dt>email</dt><dd><a href="mailto:yhkwon.net@gmail.com">yhkwon.net@gmail.com</a></dd>
+        <dt>exp</dt><dd>4 years 6 months (Coweaver, Withus Planet)</dd>
+        <dt>education</dt><dd>Kookmin University · Business Administration</dd>
+        <dt>status</dt><dd><span class="online">●</span> <span class="note">building things with coding agents</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 프로젝트: li 한 줄이 프로젝트 하나 -->
+  <section>
+    <h2 class="cmd"><span class="ps"><i>0hu</i>@<b>github</b>:<i>~</i>$</span> ls -l projects/</h2>
+    <ul class="out list files">
+      <li><span class="mode">drwxr-xr-x</span><a href="https://0hu.yhkwon-net.workers.dev/projects/security-compliance">qkd-security/</a><span class="desc">Key management and certification for QKD gear</span></li>
+      <li><span class="mode">drwxr-xr-x</span><a href="https://0hu.yhkwon-net.workers.dev/projects/wifi6-ap-firmware">wifi6-ap/</a><span class="desc">802.11ax / WPA3 access point firmware on QCA6391</span></li>
+      <li><span class="mode">drwxr-xr-x</span><a href="https://0hu.yhkwon-net.workers.dev/projects/cli-codegen">qcmdgenerator/</a><span class="desc">Python generator behind 100+ device CLI commands</span></li>
+      <li><span class="mode">drwxr-xr-x</span><a href="https://0hu.yhkwon-net.workers.dev/projects/ap-firmware-upgrade">ap-upgrade/</a><span class="desc">A/B partition firmware upgrade with rollback</span></li>
+      <li><span class="mode">drwxr-xr-x</span><a href="https://0hu.yhkwon-net.workers.dev/projects/community-analyzer">community-analyzer/</a><span class="desc">AI analysis of indie game community feedback</span></li>
+      <li><span class="mode">drwxr-xr-x</span><a href="https://0hu.yhkwon-net.workers.dev/projects/ai-promo-video">color-our-night/</a><span class="desc">University promo video made with generative AI</span></li>
+    </ul>
+  </section>
+
+  <!-- 수상 -->
+  <section>
+    <h2 class="cmd"><span class="ps"><i>0hu</i>@<b>github</b>:<i>~</i>$</span> cat awards.log</h2>
+    <ul class="out list log">
+      <li><span class="mode">2026.02</span><span>Excellence Award, Kookmin University AI Digital Content Contest</span></li>
+      <li><span class="mode">2026.01</span><span>Top Excellence Award (President's Award), Kookmin University Startup Competition</span></li>
+      <li><span class="mode">2026.01</span><span>Grand Prize, Northeast Seoul University Joint Startup Camp</span></li>
+      <li><span class="mode">2025.06</span><span>Outstanding Paper Award, GeulLM</span></li>
+      <li><span class="mode">2025.05</span><span>Best Leader, Smilegate STOVE Crew</span></li>
+    </ul>
+  </section>
+
+  <!-- 메뉴 -->
+  <nav aria-label="Main">
+  <section>
+    <h2 class="cmd"><span class="ps"><i>0hu</i>@<b>github</b>:<i>~</i>$</span> help</h2>
+    <ul class="out list help">
+      <li><a href="/resume-en/">resume-en</a><span class="desc">Resume in English</span></li>
+      <li><a href="/resume/">resume</a><span class="desc">Resume in Korean (이력서)</span></li>
+      <li><a href="https://0hu.yhkwon-net.workers.dev/">portfolio</a><span class="desc">Full project archive (Korean)</span></li>
+      <li><a href="https://ilikeshrimpburgers.tistory.com/">blog</a><span class="desc">Notes on Tistory (Korean)</span></li>
+      <li><a href="https://github.com/0-hu">github</a><span class="desc">GitHub profile</span></li>
+    </ul>
+  </section>
+  </nav>
+
+  <p class="cmd" aria-hidden="true" style="margin-bottom:2rem"><span class="ps"><i>0hu</i>@<b>github</b>:<i>~</i>$</span> <span class="cursor"></span></p>
+
+  <footer>
+    <a href="https://github.com/0-hu">github</a>
+    <a href="https://www.linkedin.com/in/younghu-kwon/">linkedin</a>
+    <a href="mailto:yhkwon.net@gmail.com">email</a>
+  </footer>
+</main>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('theme');
+    function icon() { btn.textContent = root.dataset.theme === 'dark' ? '☀' : '☾'; }
+    icon();
+    btn.addEventListener('click', function () {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      icon();
+    });
+  })();
+</script>
+</body>
+</html>

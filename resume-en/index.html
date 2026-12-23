@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YoungHu Kwon | Resume</title>
+<meta name="description" content="Resume of YoungHu Kwon, software engineer in embedded Linux, Wi-Fi firmware and security.">
+<meta property="og:title" content="YoungHu Kwon | Resume">
+<meta property="og:description" content="Resume of YoungHu Kwon, software engineer in embedded Linux, Wi-Fi firmware and security.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://0-hu.github.io/resume-en/">
+<link rel="canonical" href="https://0-hu.github.io/resume-en/">
+<link rel="alternate" hreflang="ko" href="https://0-hu.github.io/resume/">
+<link rel="alternate" hreflang="en" href="https://0-hu.github.io/resume-en/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/resume.css">
+</head>
+<body>
+<nav class="bar"><a href="/">← Home</a><a href="/resume/" lang="ko">한국어 이력서</a><button type="button" onclick="print()">Print / Save as PDF</button></nav>
+<main class="paper">
+  <header>
+    <h1>YoungHu Kwon · <span lang="ko">권영후</span></h1>
+    <p class="title">Software Engineer</p>
+    <ul class="contact">
+      <li><span>Homepage</span><a href="https://0-hu.github.io/">0-hu.github.io</a></li>
+      <li><span>Email</span><a href="mailto:yhkwon.net@gmail.com">yhkwon.net@gmail.com</a></li>
+      <li><span>GitHub</span><a href="https://github.com/0-hu">github.com/0-hu</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/younghu-kwon/">younghu-kwon</a></li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <ul class="dots">
+      <li>4 years 6 months of embedded Linux development across Wi-Fi access points and quantum key distribution (QKD) equipment.</li>
+      <li>Used to working below the documentation: vendor driver SDKs, U-Boot sources, kernel logs.</li>
+      <li>Designed and implemented an encryption key hierarchy that passed ETRI security function testing.</li>
+      <li>Automates repetitive work in Python, and has set up on-premises development servers at two companies.</li>
+      <li>Now builds prototypes with coding agents and runs hands-on AI workshops.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Work Experience</h2>
+
+    <article>
+      <div class="row"><h3>Coweaver</h3><span class="when">Mar. 2024 – Dec. 2024</span></div>
+      <p>Software Engineer, alongside a degree program. Sole owner of the work below in a team of five.</p>
+      <h4>Security certification for QKD equipment</h4>
+      <ul class="dots">
+        <li>Designed the DEK/KEK key hierarchy from a one-line requirement. The KEK is re-derived at boot with PBKDF2, used in memory and destroyed; DEKs are stored encrypted with ARIA-CBC.</li>
+        <li>Cross-built about ten security libraries for aarch64, including OpenSSL 1.1.1n → 3.3.0 and OpenSSH 8.0 → 9.7, and integrated them with a validated cryptographic module.</li>
+        <li>Moved hard-coded legacy logging to the standard rsyslog API and covered the audit record requirements.</li>
+        <li>Wrote the implementation specification, operation manual, self-test report and CVE list.</li>
+        <li><strong>Result:</strong> passed the ETRI security function test.</li>
+      </ul>
+    </article>
+
+    <article>
+      <div class="row"><h3>Coweaver</h3><span class="when">Oct. 2019 – Feb. 2022</span></div>
+      <p>Software Engineer. Included alternative military service as industrial technical personnel.</p>
+      <h4>QKD equipment, UTRANS-0810 (team of 5)</h4>
+      <ul class="dots">
+        <li>Brought up a new LS1046 board: bootloader and TF-A builds, kernel panic fixes, I2C verification, FPGA interface migration.</li>
+        <li>Built qCmdGenerator, a Python tool that generated more than 100 CLI commands and was adopted by other projects.</li>
+        <li>Implemented OpenSSL TLS communication, ARIA-256 / PBKDF2 wrappers and login security features.</li>
+        <li><strong>Result:</strong> passed ETRI security verification and shipped to the 2021 quantum cryptography pilot network.</li>
+      </ul>
+      <h4>Wi-Fi 6 unit for KEPCO, UTRANS-0420A (team of 3)</h4>
+      <ul class="dots">
+        <li>Ported the ath11k driver for QCA6391 and enabled 802.11ax and WPA3 with hostapd.</li>
+        <li>Traced WPA3 authentication failures to entropy pool exhaustion, and filled in a disabled section of the vendor SDK that broke 802.11ax.</li>
+        <li><strong>Result:</strong> KC certified and delivered for a KEPCO pilot, the company's first Wi-Fi 6 product in the field.</li>
+      </ul>
+      <h4>Other work (solo)</h4>
+      <ul class="dots">
+        <li>AP controller: ported openCAPWAP and built a captive portal with CoovaChilli.</li>
+        <li>LoRa NIU: ported and load-tested ChirpStack and lorawan-server.</li>
+        <li>Team infrastructure: VMware ESXi, SVN to Git migration, GitLab, Confluence and Jira.</li>
+      </ul>
+    </article>
+
+    <article>
+      <div class="row"><h3>Withus Planet</h3><span class="when">Jul. 2018 – Sep. 2019</span></div>
+      <p>Software Engineer. Firmware and applications for OpenWrt access points.</p>
+      <h4>In-house AP on Cortina G3</h4>
+      <ul class="dots">
+        <li>Took over bring-up and firmware upgrade after the BSP owner left, reverse-engineering undocumented vendor tools and the A/B partition boot flags.</li>
+        <li>Implemented web and TFTP upgrades with rollback, and found and fixed a bug that left devices unbootable after two consecutive failures.</li>
+        <li><strong>Result:</strong> included in the final build and deployed to customer PoC units.</li>
+      </ul>
+      <h4>Carrier Wi-Fi AP / controller integration</h4>
+      <ul class="dots">
+        <li>Built a Django REST server running on the AP that turned controller commands into UCI settings, with 12 Wi-Fi functions.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>Community &amp; Workshops</h2>
+    <article>
+      <div class="row"><h3>GDG on Campus, Kookmin University</h3><span class="when">Jul. 2024 – Jul. 2025</span></div>
+      <p>Lead Organizer</p>
+      <ul class="dots">
+        <li>Led external partnerships for <a href="https://yozm.wishket.com/magazine/detail/2974/">Baekya</a>, a joint hackathon of 20 universities and about 160 participants, securing 14 corporate sponsorships.</li>
+        <li>Ran the Build with AI pre-Solution Challenge workshops (Gemini API, Google AI Studio, Firebase Studio) for about 60 people.</li>
+      </ul>
+    </article>
+    <article>
+      <div class="row"><h3>Build with AI with Changgong</h3><span class="when">May 2026</span></div>
+      <ul class="dots"><li>Hands-on session on AI prototyping for about 20 people, including non-developers.</li></ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd><span>C</span><span>Python</span><span>Shell Script</span></dd>
+      <dt>Embedded</dt><dd><span>Embedded Linux</span><span>Yocto</span><span>OpenWrt</span><span>Cross Compile</span><span>Kernel Driver Debugging</span></dd>
+      <dt>Networking</dt><dd><span>802.11</span><span>hostapd</span><span>UCI</span><span>iptables</span></dd>
+      <dt>Web</dt><dd><span>Django</span><span>REST API</span></dd>
+      <dt>AI</dt><dd><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Gemini</span></dd>
+      <dt>Tools</dt><dd><span>Git</span><span>GitLab</span><span>Jira</span><span>Confluence</span></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <ul class="dots">
+      <li class="row"><span><strong>Kookmin University</strong>, B.A. in Business Administration (evening program)</span><span class="when">Mar. 2024 – Aug. 2026</span></li>
+      <li class="row"><span><strong>Academic Credit Bank System</strong>, B.Eng. in Information and Communication Engineering</span><span class="when">Mar. 2020 – Feb. 2021</span></li>
+      <li class="row"><span><strong>Chungkang College of Cultural Industries</strong>, Associate degree in Mobile Communication, top of class</span><span class="when">Mar. 2017 – Feb. 2019</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Honors &amp; Awards</h2>
+    <ul class="dots">
+      <li class="row"><span>Excellence Award, Kookmin University AI Digital Content Contest</span><span class="when">Feb. 2026</span></li>
+      <li class="row"><span>Top Excellence Award (President's Award), Kookmin University Startup Competition</span><span class="when">Jan. 2026</span></li>
+      <li class="row"><span>Grand Prize, Northeast Seoul University Joint Startup Camp</span><span class="when">Jan. 2026</span></li>
+      <li class="row"><span>Outstanding Paper Award, GeulLM (Korean professional text generation model)</span><span class="when">Jun. 2025</span></li>
+      <li class="row"><span>Best Leader, Smilegate STOVE Crew 1st cohort</span><span class="when">May 2025</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Language</h2>
+    <ul class="dots"><li class="row"><span>English, OPIc IM2</span><span class="when">Mar. 2026</span></li></ul>
+  </section>
+</main>
+</body>
+</html>
